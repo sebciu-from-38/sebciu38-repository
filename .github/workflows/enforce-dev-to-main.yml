@@ -1,0 +1,18 @@
+name: Enforce dev to main
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  check-source-branch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify source branch is dev
+        run: |
+          if [ "${{ github.head_ref }}" != "dev" ]; then
+            echo "::error::Les Pull Requests vers main doivent provenir uniquement de la branche dev (reçu: ${{ github.head_ref }})."
+            exit 1
+          fi
+          echo "OK : la PR provient bien de dev."
