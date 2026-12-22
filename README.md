@@ -1,2 +1,2 @@
-# Azure-link
-My project to test beginner things between GitHub and my Azure instance
+# Sebciu38-repository
+My repository to test beginner things between GitHub and my Azure instance
